@@ -1,3 +1,41 @@
+# 🇧🇷 Ativar Menus e Legendas em Português (PT-BR) — GTA V Android Port
+
+> **Testado e funcionando na `v4.4.4 / v4.4.5-Release` (`com.playgta5.launcher`) — sem erro `DOWNLOAD STORY` e sem baixar os 15 GB de novo.**
+>
+> Este fork **não hospeda arquivos protegidos da Rockstar Games** (`.rpf`), pois os arquivos oficiais em português do Brasil (`portuguese.rpf` e `portuguese_REL.rpf`) **já vêm instalados** na pasta do jogo no seu celular.
+
+### Por que antes dava erro (`DOWNLOAD STORY`) e como funciona agora?
+- O motor do port fixa o idioma em inglês (`american.rpf`), mesmo com os 12 idiomas já presentes em `x64/data/lang/`.
+- Trocar apenas `american.rpf` quebrava a validação porque o launcher (`StoryAssets`) e o leitor interno (`io.rs`) conferem o tamanho exato em bytes dentro de `manifest.json` (`bootset.json` não é usado no Android).
+- Copiando `portuguese.rpf` → `american.rpf`, `portuguese_REL.rpf` → `american_REL.rpf` **e atualizando os 2 tamanhos no `manifest.json`**, todos os menus, HUD, missões e **legendas dos diálogos do Modo História** ficam em **PT-BR** (com acentos e `ç` nativos via `font_lib_efigs_pc`).
+
+---
+
+### ⚡ Método 1 — Automático (Scripts na pasta [`pt-br/`](./pt-br/))
+Faz backup automático dos originais, copia os `.rpf` que já estão no seu celular e atualiza o `manifest.json` dinamicamente (funciona em qualquer versão):
+
+- **Windows (via USB / ADB):** baixe a pasta [`pt-br/`](./pt-br/), conecte o celular com **Depuração USB** ligada, feche a launcher e execute **`ativar_ptbr_windows_adb.bat`**.
+- **Celular direto (Shizuku + `rish`):** rode `sh /caminho/para/ativar_ptbr.sh`.
+- **Linux/macOS (ADB ou MTP):** `sh pt-br/ativar_ptbr.sh "/caminho/para/Android/data/com.playgta5.launcher"`.
+- **Voltar para o inglês:** use [`pt-br/restaurar_ingles.sh`](./pt-br/restaurar_ingles.sh).
+
+### 🛠️ Método 2 — Manual (via PC USB ou ZArchiver/MT Manager + Shizuku)
+1. **Feche completamente** o GTA V Launcher (remova dos apps recentes).
+2. Abra a pasta `Android/data/com.playgta5.launcher/files/game_data/data/x64/data/lang/`.
+3. Faça backup (opcional) de `american.rpf`, `american_REL.rpf` e `data/manifest.json`.
+4. Copie **`portuguese.rpf`** (`4.159.488` B) por cima de **`american.rpf`** e **`portuguese_REL.rpf`** (`4.003.840` B) por cima de **`american_REL.rpf`** (mantendo os originais `portuguese*.rpf` intactos).
+5. Abra `Android/data/com.playgta5.launcher/files/game_data/data/manifest.json` e atualize os dois tamanhos:
+   - **Antes:** `["x64/data/lang/american.rpf",4001792,1790644442],["x64/data/lang/american_REL.rpf",3856384,1790644442]`
+   - **Depois:** `["x64/data/lang/american.rpf",4159488,1790644442],["x64/data/lang/american_REL.rpf",4003840,1790644442]`
+6. Salve o `manifest.json`, abra o launcher e inicie o Modo História. Se as legendas estiverem desligadas, ative em **Pausa → Configurações → Tela → Legendas: Ligado**.
+
+> **Observações:**
+> - A interface do aplicativo **launcher** continua em inglês (os textos ficam compilados dentro do APK).
+> - Apenas nomes isolados de veículos/itens de DLCs antigas (`americandlc.rpf`) continuam em inglês; menus, HUD, missões e legendas do Modo História ficam 100% em PT-BR.
+> - O mesmo método funciona para outros idiomas latinos (`spanish`, `mexican`, `french`, `italian`, `german`, `polish`, `russian`) usando o tamanho exato em bytes do respectivo `.rpf` no `manifest.json`.
+
+---
+
 # GTA V Android — Native ARM64 Client & Launcher
 
 [![Platform: Android](https://img.shields.io/badge/Platform-Android%208.0%2B-green.svg)](https://android.com)
