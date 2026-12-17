@@ -1,22 +1,33 @@
-# 🇧🇷 Ativar Menus e Legendas em Português (PT-BR) — GTA V Android Port
+# 🇧🇷 PT-BR + Ajuste de Legendas + APK com Setas para Carro — GTA V Android Port
 
-> **Testado e funcionando na `v4.4.4 / v4.4.5-Release` (`com.playgta5.launcher`) — sem erro `DOWNLOAD STORY` e sem baixar os 15 GB de novo.**
+> **Testado na `v4.4.4 / v4.4.5-Release` (`com.playgta5.launcher`) — sem erro `DOWNLOAD STORY` e sem baixar os 15 GB de novo.**
 >
 > Este fork **não hospeda arquivos protegidos da Rockstar Games** (`.rpf`), pois os arquivos oficiais em português do Brasil (`portuguese.rpf` e `portuguese_REL.rpf`) **já vêm instalados** na pasta do jogo no seu celular.
+
+## 🚗 APK Modificado — Direção por Setas (`<` / `>`) em Carros
+Substitui o analógico esquerdo por **dois botões grandes `<` e `>`** apenas ao dirigir carros (com suporte a deslizar o polegar de um lado para o outro, compatível com **Native Controller**, **Keyboard** e **HUD Customizer**; a pé/avião/barco/paraquedas continuam com o analógico normal):
+- 👉 **[Baixar `GTA_V_v4.4.5_SetasCarro.apk` (GitHub Release)](https://github.com/Yran-Olv/GTA-V-android-PORT/releases/tag/v4.4.5-car-arrows)**
+- 📖 **[Detalhes técnicos do patch e guia de instalação segura](./mods/car-steering-arrows/README.md)**
+
+---
+
+## 🇧🇷 Ativar Menus, Legendas PT-BR e Corrigir Legenda Pequena / Tampada pelo FPS
 
 ### Por que antes dava erro (`DOWNLOAD STORY`) e como funciona agora?
 - O motor do port fixa o idioma em inglês (`american.rpf`), mesmo com os 12 idiomas já presentes em `x64/data/lang/`.
 - Trocar apenas `american.rpf` quebrava a validação porque o launcher (`StoryAssets`) e o leitor interno (`io.rs`) conferem o tamanho exato em bytes dentro de `manifest.json` (`bootset.json` não é usado no Android).
 - Copiando `portuguese.rpf` → `american.rpf`, `portuguese_REL.rpf` → `american_REL.rpf` **e atualizando os 2 tamanhos no `manifest.json`**, todos os menus, HUD, missões e **legendas dos diálogos do Modo História** ficam em **PT-BR** (com acentos e `ç` nativos via `font_lib_efigs_pc`).
+- Além disso, o contador `FPS` nativo do APK (`GameActivity.fpsText`, `12sp` + `8px` margin/padding) ocupa os **~5,8% inferiores** da tela e tampa a legenda padrão (`posY=".0051"`). Ajustar `HUD_SUBTITLE_TEXT` em `common/data/ui/frontend.xml` para **`posY="-0.085"`, `sizeX="1.40"`, `sizeY="0.234"`** (preservando exatos `26.194` bytes) sobe a legenda acima do FPS e a aumenta em **+40%**.
 
 ---
 
 ### ⚡ Método 1 — Automático (Scripts na pasta [`pt-br/`](./pt-br/))
-Faz backup automático dos originais, copia os `.rpf` que já estão no seu celular e atualiza o `manifest.json` dinamicamente (funciona em qualquer versão):
+Faz backup automático dos originais, ativa PT-BR, atualiza o `manifest.json` **e aplica o ajuste de altura/tamanho das legendas no `frontend.xml`**:
 
 - **Windows (via USB / ADB):** baixe a pasta [`pt-br/`](./pt-br/), conecte o celular com **Depuração USB** ligada, feche a launcher e execute **`ativar_ptbr_windows_adb.bat`**.
 - **Celular direto (Shizuku + `rish`):** rode `sh /caminho/para/ativar_ptbr.sh`.
 - **Linux/macOS (ADB ou MTP):** `sh pt-br/ativar_ptbr.sh "/caminho/para/Android/data/com.playgta5.launcher"`.
+- **Somente ajustar altura/tamanho da legenda acima do FPS:** use [`pt-br/ajustar_legenda_hud.sh`](./pt-br/ajustar_legenda_hud.sh).
 - **Voltar para o inglês:** use [`pt-br/restaurar_ingles.sh`](./pt-br/restaurar_ingles.sh).
 
 ### 🛠️ Método 2 — Manual (via PC USB ou ZArchiver/MT Manager + Shizuku)
